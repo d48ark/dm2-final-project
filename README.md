@@ -51,6 +51,7 @@ Support tickets were expected to be retrieved from an Azure Blob container throu
 Initially, the SAS URL provided for the support tickets data was invalid and always returned HTTP 403 (AuthenticationFailed).
 After receiving a corrected SAS URL that directly pointed to support_tickets.jsonl, I updated my .env (AZURE_SAS_FULL_URL + USE_SAS_DOWNLOAD=true), reran the ingestion step, and successfully downloaded tickets.jsonl into data/raw/.
 The same Bronze–Silver–Gold pipeline then automatically incorporated ticket counts into the Gold fact_orders table, updating my analytics (average tickets per order, max tickets, etc.) without requiring any code changes.
+
 ---
 
 ## Technologies Used
